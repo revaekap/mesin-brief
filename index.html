@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Mesin Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:opsz,wght@9..40,400..700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: satu kolom tengah. Langkah 1 pilih bidang (carousel), langkah 2 mesin tiga gulungan, lalu kartu brief dua kolom dan kit showcase. */
+:root{--bg:#EAF0F7;--surface:#FFFFFF;--fg:#13202F;--muted:#5B6B7E;--line:#D3DCE8;--accent:#2F5BEA;--accent-ink:#FFFFFF;--accent-soft:#E3EAFD;--band:#F1F5FD;--machine:#14233A;--machine-2:#1D3150;--reel:#F6F8FC;--reel-fg:#13202F;--lamp:#FFC23D;--lamp-ink:#3A2900;--chip-dark:#14233A;--chip-dark-ink:#FFFFFF;--ok:#1B8A5A;--warn:#B7791F;--bad:#C0392B;--display:'Bricolage Grotesque','DM Sans',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--fs-label:.75rem;--fs-ui:.875rem;--fs-body:1rem;--fs-lead:1.125rem;--fs-num:1.75rem;--fs-h1:clamp(2rem,5.5vw,3rem);--fs-h2:clamp(1.5rem,3.6vw,2.125rem);--lh:1.62;--track:0em;--w-body:400}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1522; --surface:#142133; --fg:#E6EDF7; --muted:#93A3B8; --line:#26364C;
+  --accent:#7C9BFF; --accent-ink:#0C1522; --accent-soft:#1D2D4D; --band:#182840;
+  --machine:#08101C; --machine-2:#101C2F; --reel:#E9EEF7; --reel-fg:#13202F;
+  --chip-dark:#E6EDF7; --chip-dark-ink:#0C1522; --ok:#4CC38A; --warn:#E3B04B; --bad:#FF7B6B; --lh:1.7; --track:.01em; --w-body:450; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0C1522; --surface:#142133; --fg:#E6EDF7; --muted:#93A3B8; --line:#26364C;
+  --accent:#7C9BFF; --accent-ink:#0C1522; --accent-soft:#1D2D4D; --band:#182840;
+  --machine:#08101C; --machine-2:#101C2F; --reel:#E9EEF7; --reel-fg:#13202F;
+  --chip-dark:#E6EDF7; --chip-dark-ink:#0C1522; --ok:#4CC38A; --warn:#E3B04B; --bad:#FF7B6B; --lh:1.7; --track:.01em; --w-body:450; color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:var(--fs-body);line-height:var(--lh);padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));letter-spacing:var(--track);font-weight:var(--w-body);font-optical-sizing:auto}
+.wrap{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
+header{display:flex;flex-direction:column;gap:6px}
+h1{font-family:var(--display);font-weight:800;font-size:var(--fs-h1);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
+header p{margin:0;color:var(--muted);max-width:56ch;font-size:var(--fs-lead);line-height:1.5;text-wrap:pretty}
+.step{display:flex;flex-direction:column;gap:16px}
+.step-h{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.step-h b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.875rem;letter-spacing:0}
+/* carousel */
+.car{position:relative;display:flex;align-items:center;gap:8px}
+.track{flex:1;min-width:0;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 10px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.cat{flex:0 0 172px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:16px 12px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,color .15s}
+.cat:hover{border-color:var(--accent)}
+.cat svg{width:44px;height:44px;color:var(--accent);opacity:.55;transition:opacity .15s}
+.cat strong{font-family:var(--display);font-size:var(--fs-lead);color:inherit}
+.cat small{font-size:var(--fs-ui);line-height:1.35}
+.cat[aria-checked="true"]{border-color:var(--accent);color:var(--fg);transform:translateY(-3px);box-shadow:0 5px 0 var(--accent)}
+.cat[aria-checked="true"] svg{opacity:1}
+.arrow{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;display:grid;place-items:center}
+.arrow:hover{border-color:var(--accent);color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* machine */
+.machine{background:var(--machine);border-radius:28px;padding:22px;display:flex;flex-direction:column;gap:18px;box-shadow:0 8px 0 var(--machine-2)}
+.badge{align-self:center;font-family:var(--display);font-weight:800;letter-spacing:.24em;font-size:var(--fs-ui);color:var(--lamp);border:2px solid var(--lamp);border-radius:999px;padding:8px 22px}
+.reels{background:var(--machine-2);border-radius:18px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.slot{display:flex;flex-direction:column;gap:8px;min-width:0}
+.slot>span{font-family:var(--body);font-size:var(--fs-label);letter-spacing:.1em;color:#9FB1CA;text-align:center;text-transform:uppercase;font-weight:700}
+.win{height:112px;border-radius:12px;background:var(--reel);color:var(--reel-fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;overflow:hidden;box-shadow:inset 0 10px 12px -10px rgba(0,0,0,.35),inset 0 -10px 12px -10px rgba(0,0,0,.35)}
+.win .mono{width:34px;height:34px;border-radius:10px;background:#E3EAFD;color:#2F5BEA;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:var(--fs-ui)}
+.win .txt{font-weight:700;font-size:1rem;line-height:1.15;overflow-wrap:anywhere;font-family:var(--display);text-wrap:balance}
+.win.spin .mono,.win.spin .txt{filter:blur(2px);opacity:.7}
+.win.land{animation:land .35s ease-out}
+@keyframes land{0%{transform:translateY(-14px)}60%{transform:translateY(3px)}100%{transform:none}}
+.go{border:0;cursor:pointer;font-family:var(--display);font-weight:800;font-size:1.25rem;letter-spacing:.06em;text-transform:uppercase;background:var(--lamp);color:var(--lamp-ink);border-radius:16px;padding:16px;box-shadow:0 6px 0 #C48F10;transition:transform .08s,box-shadow .08s}
+.go:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #C48F10}
+.go:disabled{opacity:.75;cursor:progress}
+.meta{text-align:center;font-family:var(--body);font-size:var(--fs-ui);color:#9FB1CA;letter-spacing:.02em}
+/* case card */
+.case{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.case-head{background:var(--band);padding:clamp(18px,3.5vw,28px);display:flex;gap:16px;justify-content:space-between;align-items:flex-start;border-bottom:1px solid var(--line)}
+.case-main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:var(--fs-label);font-weight:700;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+.chip.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip.dark{background:var(--chip-dark);border-color:var(--chip-dark);color:var(--chip-dark-ink)}
+.chip.id{font-family:var(--mono);font-weight:500;color:var(--muted)}
+.crumb{font-size:var(--fs-ui);color:var(--muted);font-weight:500}
+.case h2{margin:0;font-family:var(--display);font-weight:800;font-size:var(--fs-h2);line-height:1.15;text-wrap:balance;letter-spacing:-.015em}
+.tile{flex:none;width:76px;height:76px;border-radius:18px;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+.tile svg{width:44px;height:44px}
+.case-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;}
+.left{padding:clamp(18px,3.5vw,28px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.right{padding:clamp(18px,3.5vw,28px);display:flex;flex-direction:column;gap:12px;border-left:1px solid var(--line);min-width:0}
+.case h3{margin:0;font-family:var(--body);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.case p{margin:0}
+.mission{background:var(--accent-soft);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.mission p{font-weight:700;font-family:var(--display);font-size:var(--fs-lead);line-height:1.35;text-wrap:balance}
+.overview{border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:var(--fs-body);line-height:1.65;text-wrap:pretty}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{font-size:var(--fs-label);padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--fg)}
+.small{font-size:var(--fs-ui);color:var(--fg);line-height:1.55}
+.dates{font-family:var(--body);font-size:var(--fs-ui);line-height:1.6;color:var(--fg)}
+.case-foot{display:flex;flex-wrap:wrap;gap:10px;padding:16px clamp(18px,3.5vw,28px);border-top:1px solid var(--line);background:var(--band)}
+.btn{font:inherit;font-weight:700;font-size:var(--fs-ui);padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.main:hover{color:var(--accent-ink);opacity:.9}
+/* kit */
+.kit{display:flex;flex-direction:column;gap:16px}
+.kit h2{margin:0;font-family:var(--display);font-size:var(--fs-h2);line-height:1.15;font-weight:800;letter-spacing:-.015em}
+.kit>p{margin:0;color:var(--muted);max-width:64ch;font-size:var(--fs-body);text-wrap:pretty}
+.blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.blk.wide{grid-column:1/-1}
+.blk-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.blk-h h3{margin:0;font-family:var(--body);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.blk .btn{padding:6px 12px;font-size:var(--fs-ui)}
+.blk pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--body);font-size:var(--fs-ui);line-height:1.6;background:var(--band);border-radius:10px;padding:12px 14px;user-select:text}
+.blk ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:var(--fs-ui)}
+
+.lvl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center}
+.lvl>span{font-family:var(--body);font-size:var(--fs-label);letter-spacing:.1em;color:#9FB1CA;text-transform:uppercase}
+#lvl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#lvl button{font:inherit;font-size:var(--fs-ui);font-weight:700;padding:7px 14px;border-radius:999px;border:1px solid #3A5078;background:transparent;color:#E6EDF7;cursor:pointer}
+#lvl button[aria-checked="true"]{background:#E6EDF7;color:#14233A;border-color:#E6EDF7}
+.mission.lv ul{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px;font-size:var(--fs-ui)}
+em.up{font-style:normal;font-family:var(--body);font-size:var(--fs-label);font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;margin-bottom:16px}
+.days{display:flex;flex-wrap:wrap;gap:6px}
+.dbtn{font:inherit;font-size:var(--fs-label);font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.dbtn.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.today{margin:0;font-size:var(--fs-body)}
+@media (max-width:760px){
+  .case-body{grid-template-columns:1fr}
+  .right{border-left:0;border-top:1px solid var(--line)}
+  .blocks{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .reels{gap:8px;padding:10px}
+  .win{height:128px;padding:6px}.win .txt{font-size:.875rem}
+  .arrow{display:none}
+  .tile{width:56px;height:56px}.tile svg{width:32px;height:32px}
+}
+@media (prefers-reduced-motion:reduce){.win.land{animation:none}.cat{transition:none}.bar i{transition:none}}
+.view{display:flex;flex-direction:column;gap:36px}
+.tabs{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:5px;align-self:flex-start}
+.tab{font:inherit;font-weight:700;font-size:var(--fs-ui);border:0;background:transparent;color:var(--muted);padding:9px 16px;border-radius:10px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.tab.on{background:var(--accent);color:var(--accent-ink)}
+.count{font-family:var(--mono);font-size:var(--fs-label);background:var(--accent-soft);color:var(--accent);border-radius:99px;padding:1px 7px}
+.tab.on .count{background:var(--accent-ink);color:var(--accent)}
+.hint{flex-basis:100%;font-size:var(--fs-ui);color:var(--muted);margin:0}
+.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:var(--fs-ui)}
+.trk{display:flex;flex-direction:column;gap:24px}
+.trk-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:10px}
+.big{font-family:var(--display);font-weight:800;font-size:var(--fs-h1);margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+.sync{font-family:var(--body);font-size:var(--fs-ui);color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stat b{font-family:var(--display);font-size:var(--fs-num);line-height:1.1;font-variant-numeric:tabular-nums;font-weight:800}
+.stat span{font-size:var(--fs-label);color:var(--muted);line-height:1.35}
+.sec-t{font-family:var(--body);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent);margin:0}
+.pcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pc{text-align:left;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;cursor:pointer;min-width:0}
+.pc:hover{border-color:var(--accent)}
+.pc-t{margin:0;font-family:var(--display);font-size:var(--fs-lead);line-height:1.25;font-weight:700;text-wrap:balance}
+.pc-m{display:flex;justify-content:space-between;gap:8px;font-size:var(--fs-label);color:var(--muted);font-family:var(--mono)}
+.chip.ok{color:var(--ok);border-color:var(--ok)}
+.chip.warn{color:var(--warn);border-color:var(--warn)}
+.chip.late{color:var(--bad);border-color:var(--bad)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:18px;padding:32px 20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.empty p{margin:0;max-width:56ch;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card>h3,.card summary{margin:0;font-family:var(--body);font-size:var(--fs-label);letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent);cursor:default}
+details.card summary{cursor:pointer}
+.card p{margin:0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list label{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-ui);line-height:1.45;cursor:pointer}
+.list input{margin-top:2px;width:17px;height:17px;flex:none;accent-color:var(--accent)}
+.list input:checked+span{color:var(--muted);text-decoration:line-through}
+.list small{display:block;font-family:var(--mono);font-size:var(--fs-label);color:var(--muted)}
+.plan{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:var(--fs-ui)}
+.plan>span{flex:1 1 140px;min-width:0}
+.pst{display:flex;gap:6px;align-items:center;font-size:var(--fs-label);color:var(--muted);cursor:pointer}
+.pst input{accent-color:var(--accent);width:16px;height:16px}
+.dbtn.posted::after{content:" ✓"}
+.inp{font:inherit;font-size:var(--fs-body);width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);caret-color:var(--accent)}
+textarea.inp{min-height:96px;resize:vertical}
+.lab{display:flex;flex-direction:column;gap:4px;font-size:var(--fs-ui);color:var(--muted);font-family:var(--body);font-weight:500}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-ui)}
+.log span{font-family:var(--mono);font-size:var(--fs-label);color:var(--muted);margin-right:8px}
+.banner{background:var(--accent-soft);border-radius:14px;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.pcs{grid-template-columns:1fr}.links{grid-template-columns:1fr}.mini{grid-template-columns:1fr}}
+::selection{background:var(--accent);color:var(--accent-ink)}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.chip,.dbtn,.tab,.count,.pc-m,.log span,.list small,.dates,.stat,.mini{font-variant-numeric:tabular-nums}
+.blk.wide pre{max-width:72ch}
+.stat b.sm{font-size:var(--fs-lead)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Halaman"><button class="tab on" id="tabGen" role="tab" type="button">Mesin Brief</button><button class="tab" id="tabTrk" role="tab" type="button">Tracker <span class="count" id="trkN">0</span></button></nav>
+  <div id="viewGen" class="view">
+  <header>
+    <h1>Mesin Brief</h1>
+    <p>Latihan menuju Senior, Lead, lalu Creative Director. Pilih bidang dan target level, putar mesinnya, lalu unggah progresmu sebagai seri Day 1, Day 2, dan seterusnya di Instagram, TikTok, dan Threads.</p>
+  </header>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-h" id="s1"><b>1</b>Pilih bidang</div>
+    <div class="car">
+      <button class="arrow" id="prev" aria-label="Geser ke kiri"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div class="track" id="track" role="radiogroup" aria-label="Bidang"></div>
+      <button class="arrow" id="next" aria-label="Geser ke kanan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-h" id="s2"><b>2</b>Putar mesinnya</div>
+    <div class="machine">
+      <div class="badge">CASE GENERATOR</div>
+      <div class="reels">
+        <div class="slot"><span>Industri</span><div class="win" id="w0"></div></div>
+        <div class="slot"><span>Proyek</span><div class="win" id="w1"></div></div>
+        <div class="slot"><span>Deadline</span><div class="win" id="w2"></div></div>
+      </div>
+      <div class="lvl" role="radiogroup" aria-label="Target level"><span>Target level</span><div id="lvl"></div></div>
+      <button class="go" id="go">Putar brief</button>
+      <div class="meta" id="meta">Gratis, tanpa batas putaran</div>
+    </div>
+  </section>
+
+  <section id="out" class="step" aria-live="polite"></section>
+  </div>
+  <div id="viewTrk" class="view" hidden></div>
+</div>
+
+<script>
+const svg=p=>'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+const ICON={
+ slide:svg('<rect x="5" y="9" width="38" height="26" rx="4"/><path d="M24 35v7M16 42h16M14 28l6-7 5 5 6-8"/>'),
+ social:svg('<rect x="9" y="6" width="30" height="36" rx="6"/><path d="M24 33c-5-3-8-6-8-9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 3-3 6-8 9z"/>'),
+ ux:svg('<rect x="14" y="5" width="20" height="38" rx="4"/><path d="M21 37h6M19 14h10v8H19zM19 27h10"/>'),
+ web:svg('<rect x="5" y="9" width="38" height="30" rx="4"/><path d="M5 17h38"/><rect x="11" y="23" width="14" height="9" rx="2"/><path d="M29 24h8M29 30h5"/>'),
+ brand:svg('<circle cx="18" cy="18" r="9"/><rect x="22" y="22" width="16" height="16" rx="3"/><path d="M8 40l8-8"/>'),
+ mkt:svg('<path d="M8 20v8h8l16 9V11L16 20z"/><path d="M38 18c2 2 2 10 0 12M16 28l2 10h5l-2-10"/>'),
+ copy:svg('<rect x="9" y="6" width="26" height="34" rx="4"/><path d="M15 15h14M15 22h14M15 29h8"/><path d="M33 40l9-9 3 3-9 9-4 1z"/>'),
+ video:svg('<rect x="5" y="10" width="38" height="28" rx="5"/><path d="M20 18l10 6-10 6z"/>'),
+ cd:svg('<circle cx="24" cy="24" r="17"/><path d="M31 17l-4 10-10 4 4-10z"/>')
+};
+
+/* Industri: [nama lengkap, nama pendek, kota, jenis usaha, andalan, identitas brand] */
+const IND=[
+ {n:'F&B',cta:'memesan dan berlangganan',h:'#kuliner',aud:['pekerja kantoran dan keluarga muda usia 25 sampai 40 tahun','mahasiswa dan pekerja muda yang suka mencoba tempat baru'],b:[
+  ['Roti Artisan Lembah Sari','Lembah Sari','Yogyakarta','bakery artisan dengan tiga cabang','roti sourdough dan pastry berbahan lokal','palet krem, cokelat tua, dan hijau sage serta tipografi serif'],
+  ['Kedai Kopi Dua Meja','Dua Meja','Malang','kedai kopi dengan satu outlet dan layanan antar','kopi single origin dari petani Jawa Timur','palet hitam hangat, oranye bata, dan tipografi sans-serif tebal']]},
+ {n:'Fashion',cta:'membeli dan memilih ukuran',h:'#fashionlokal',aud:['perempuan usia 22 sampai 35 tahun yang menyukai produk lokal','pekerja muda yang mencari pakaian nyaman untuk kantor'],b:[
+  ['Busana Lurik Kala','Lurik Kala','Solo','label busana lokal','pakaian harian dari kain lurik dan tenun','palet indigo, putih tulang, dan tipografi serif tipis'],
+  ['Sepatu Kulit Langkah Tua','Langkah Tua','Bandung','produsen sepatu kulit buatan tangan','sepatu formal dan kasual yang tahan lama','palet cokelat tua, krem, dan tipografi huruf kapital']]},
+ {n:'Pendidikan',cta:'mendaftar kelas percobaan',h:'#edukasi',aud:['siswa SMA dan orang tuanya yang membandingkan beberapa lembaga','pekerja dewasa yang ingin menambah kemampuan'],b:[
+  ['Bimbel Cakrawala','Cakrawala','Surabaya','bimbingan belajar dengan kelas tatap muka dan daring','persiapan ujian masuk perguruan tinggi','palet biru navy, kuning, dan tipografi sans-serif ramah'],
+  ['Kursus Bahasa Pelita','Pelita','Semarang','kursus bahasa untuk dewasa','kelas bahasa Inggris dan Jepang untuk karier','palet hijau tua, putih, dan tipografi geometris']]},
+ {n:'Kesehatan',cta:'membuat janji temu',h:'#kesehatan',aud:['keluarga muda di sekitar lokasi klinik','pekerja kantoran yang butuh jadwal fleksibel'],b:[
+  ['Klinik Gigi Senyum Rapi','Senyum Rapi','Depok','klinik gigi keluarga','perawatan gigi anak dan dewasa','palet tosca, putih, dan tipografi bulat'],
+  ['Studio Fisioterapi Langkah Sehat','Langkah Sehat','Denpasar','studio fisioterapi dengan tiga terapis','pemulihan cedera dan terapi postur','palet biru muda, abu-abu, dan tipografi sans-serif bersih']]},
+ {n:'Properti',cta:'menjadwalkan survei lokasi',h:'#properti',aud:['pasangan muda yang membeli rumah pertama','keluarga yang mencari hunian di luar pusat kota'],b:[
+  ['Perumahan Griya Asri','Griya Asri','Sidoarjo','pengembang perumahan skala menengah','rumah subsidi dan komersial tipe 36 sampai 72','palet hijau daun, putih, dan tipografi sans-serif'],
+  ['Kavling Hijau Lereng','Lereng','Batu','penjual kavling siap bangun','kavling berudara sejuk dengan jalan beraspal','palet hijau lumut, cokelat, dan tipografi serif']]},
+ {n:'Teknologi',cta:'mencoba demo gratis',h:'#startupindonesia',aud:['pemilik usaha kecil yang belum terbiasa memakai aplikasi','tim kecil yang ingin merapikan cara kerja'],b:[
+  ['Kasir Digital Kodekita','Kodekita','Jakarta','perusahaan rintisan perangkat lunak untuk UMKM','aplikasi kasir dan laporan stok','palet ungu tua, putih, dan tipografi sans-serif modern'],
+  ['Awan Notes','Awan Notes','Bandung','startup aplikasi catatan tim','ruang kerja kolaboratif untuk tim kecil','palet biru langit, abu-abu, dan tipografi geometris']]},
+ {n:'Travel',cta:'memesan paket perjalanan',h:'#travelindonesia',aud:['pasangan dan kelompok teman usia 24 sampai 38 tahun','keluarga yang butuh itinerary praktis'],b:[
+  ['Jalan Santai Tour','Jalan Santai','Labuan Bajo','penyelenggara wisata skala kecil','paket pelayaran dan snorkeling untuk kelompok kecil','palet biru laut, putih, dan tipografi tulisan tangan untuk judul'],
+  ['Rute Pagi Trip','Rute Pagi','Yogyakarta','agen perjalanan akhir pekan','paket wisata satu hari dan dua hari','palet oranye, krem, dan tipografi sans-serif']]},
+ {n:'Logistik',cta:'meminta penawaran pengiriman',h:'#logistik',aud:['penjual online dengan puluhan pesanan per hari','pemilik toko yang sering mengirim barang antar kota'],b:[
+  ['Antar Sigap Ekspres','Antar Sigap','Surabaya','jasa pengiriman barang antar kota','pengiriman sehari sampai untuk UMKM','palet merah, putih, dan tipografi sans-serif tebal'],
+  ['Gudang Bersama','Gudang Bersama','Cikarang','penyedia gudang bersama untuk penjual online','penyimpanan dan pengemasan pesanan','palet biru tua, kuning, dan tipografi bergaya industrial']]},
+ {n:'Keuangan',cta:'mengajukan keanggotaan',h:'#fintech',aud:['pelaku usaha mikro yang butuh modal kecil','pekerja muda yang baru belajar mengatur uang'],b:[
+  ['Koperasi Maju Bareng','Maju Bareng','Kediri','koperasi simpan pinjam digital','pinjaman modal usaha dan tabungan anggota','palet hijau, emas, dan tipografi sans-serif'],
+  ['Catat Uang','Catat Uang','Jakarta','aplikasi pencatat keuangan pribadi','pencatatan pengeluaran dan target tabungan','palet hijau mint, putih, dan tipografi bulat']]},
+ {n:'Event',cta:'membeli tiket',h:'#eventorganizer',aud:['anak muda usia 18 sampai 30 tahun yang aktif di media sosial','komunitas dan sponsor yang mencari acara yang tepat'],b:[
+  ['Festival Panggung Kita','Panggung Kita','Malang','penyelenggara festival musik komunitas','festival musik dua hari dengan band lokal','palet magenta, kuning, dan tipografi display tebal'],
+  ['Temu Komunitas Kreator','Temu Kreator','Bandung','penyelenggara acara tahunan para kreator','konferensi, lokakarya, dan bazar karya','palet hitam, putih, merah, dan tipografi grotesque']]},
+ {n:'Otomotif',cta:'memesan servis',h:'#otomotif',aud:['pengendara harian yang sibuk dan ingin proses cepat','pemilik kendaraan yang ingin harga jelas di awal'],b:[
+  ['Bengkel Roda Dua Sentosa','Roda Dua Sentosa','Surakarta','bengkel motor dengan dua cabang','servis berkala dan penggantian suku cadang asli','palet merah, hitam, dan tipografi tegas'],
+  ['Cuci Mobil Kilap','Kilap','Bekasi','layanan cuci mobil dan detailing','cuci mobil, poles, dan pelapis kaca','palet biru elektrik, putih, dan tipografi sans-serif']]},
+ {n:'Pertanian',cta:'memesan hasil panen',h:'#pertanian',aud:['keluarga di perkotaan yang mencari sayur segar','pemilik restoran kecil yang butuh pasokan rutin'],b:[
+  ['Tani Pintar Segar','Tani Pintar','Batu','kelompok tani sayur organik','sayur organik langsung dari kebun','palet hijau, cokelat tanah, dan tipografi serif'],
+  ['Bibit Lokal Nusantara','Bibit Lokal','Bogor','penyedia bibit tanaman lokal','bibit buah dan sayur untuk kebun rumah','palet hijau muda, krem, dan tipografi ramah']]}
+];
+
+/* Bidang: t=judul, mis=misi, need=kebutuhan, con=batasan, del=deliverables, res=hasil akhir, sk=skills, tl=tools */
+const CATS=[
+ {id:'slide',code:'SLD',name:'Presentasi',desc:'Pitch deck & company profile',tags:['#desainpresentasi','#pitchdeck','#powerpoint'],mock:'mockup laptop dan layar presentasi',
+  probs:['presentasi lamanya berisi teks padat dan sulit diikuti','tim menyusun presentasi dengan gaya berbeda-beda sehingga hasilnya tidak seragam'],
+  proj:[
+   {t:'Pitch Deck Investor',mis:'Susun pitch deck investor untuk {full} yang menjelaskan masalah, solusi, dan peluang pasar dalam kurang dari 12 slide.',need:'Deck harus memuat masalah pelanggan, solusi, model bisnis, data pasar, tim, dan permintaan pendanaan, dengan alur cerita yang bisa dipresentasikan dalam 10 menit.',con:'dan seluruh slide harus mengikuti identitas tersebut',del:['Alur cerita dan kerangka 12 slide','Sistem layout dan grid slide','Desain slide masalah, solusi, dan model bisnis','Infografis data pasar dan proyeksi','Slide tim dan permintaan pendanaan','Versi PDF dan master PPTX yang bisa diedit'],res:'Pitch deck 12 slide dalam format PPTX dan PDF, siap dipamerkan sebagai studi kasus presentasi.',sk:['Storytelling','Hierarki visual','Infografis','Tata letak slide','Penyajian data'],tl:['PowerPoint','Figma','Canva']},
+   {t:'Company Profile',mis:'Ubah profil {full} yang berupa dokumen teks panjang menjadi company profile visual yang meyakinkan calon klien.',need:'Profil harus menampilkan sejarah singkat, layanan, pencapaian, dan kontak, serta nyaman dibaca di layar maupun dicetak.',con:'dan tampilan baru harus terasa lebih profesional tanpa meninggalkan karakter brand',del:['Kerangka isi 10 sampai 14 slide','Desain cover dan halaman pembuka','Slide layanan dan keunggulan','Slide pencapaian dengan angka','Slide kontak dan penutup','Versi PDF ringan untuk dikirim lewat email'],res:'Company profile bergaya konsisten dalam PPTX dan PDF, siap dijadikan studi kasus redesign presentasi.',sk:['Tata letak editorial','Konsistensi brand','Pemilihan foto','Tipografi','Penyusunan konten'],tl:['PowerPoint','Canva','Google Slides']},
+   {t:'Proposal Kerja Sama',mis:'Rancang deck proposal kerja sama {full} agar calon mitra cepat memahami nilai dan skema kolaborasinya.',need:'Proposal harus menjelaskan profil singkat, manfaat bagi mitra, skema kerja sama, jadwal, dan rincian biaya dengan tabel yang jelas.',con:'dan ukuran file maksimal 10 MB agar mudah dikirim lewat WhatsApp',del:['Kerangka proposal dan alur argumen','Desain slide manfaat bagi mitra','Tabel skema dan rincian biaya','Linimasa kerja sama','Slide ajakan bertindak dan kontak','Versi PDF ringan di bawah 10 MB'],res:'Deck proposal dengan tabel dan linimasa yang rapi, siap ditampilkan sebagai contoh presentasi bisnis.',sk:['Penyajian tabel','Alur argumen','Hierarki visual','Tata letak slide','Kompresi file'],tl:['PowerPoint','Google Slides','Figma']}]},
+ {id:'social',code:'SOS',name:'Social Media',desc:'Feed, carousel & template',tags:['#desainsosmed','#instagramfeed','#kontenkreator'],mock:'mockup profil Instagram dan layar ponsel',
+  probs:['akun Instagram-nya tampil tidak seragam karena dibuat oleh beberapa orang','postingannya sepi interaksi karena visualnya kurang menonjol di beranda'],
+  proj:[
+   {t:'Feed Instagram 9 Post',mis:'Rancang 9 post feed Instagram untuk {full} yang tampil rapi sebagai satu grid dan mengajak pengikut {cta}.',need:'Feed harus memuat campuran konten promo, edukasi, dan di balik layar, dengan pola grid yang konsisten dan ruang aman untuk teks.',con:'dan semua post harus bisa diproduksi ulang dengan template yang sama',del:['Konsep visual dan pilar konten','Palet, huruf, dan aturan layout feed','9 desain post ukuran 4:5','3 desain story pendukung','Cover highlight story','Mockup grid profil Instagram'],res:'Satu set feed 9 post beserta cover highlight dan mockup profil, siap diunggah sebagai studi kasus media sosial.',sk:['Desain feed','Konsistensi visual','Tipografi','Pola grid','Teks singkat'],tl:['Canva','Figma','Photoshop']},
+   {t:'Carousel Edukasi',mis:'Buat carousel edukasi untuk {full} yang menjelaskan satu topik dan berakhir pada ajakan untuk {cta}.',need:'Carousel terdiri dari 8 sampai 10 slide dengan slide pembuka yang kuat, satu ide per slide, dan penutup berisi ajakan bertindak.',con:'dan teks per slide harus singkat serta terbaca di layar ponsel',del:['Pemilihan topik dan riset singkat','Kerangka isi 8 sampai 10 slide','Desain slide pembuka (hook)','Desain slide isi dengan ikon atau ilustrasi','Slide penutup dengan ajakan bertindak','Berkas PNG siap unggah dan file sumber'],res:'Carousel 8 sampai 10 slide dengan alur yang jelas, siap dipamerkan sebagai konten edukasi.',sk:['Penyusunan alur','Hierarki teks','Ikonografi','Desain mobile-first','Copywriting singkat'],tl:['Canva','Figma','Illustrator']},
+   {t:'Template Promo dan Story',mis:'Siapkan paket template promo untuk {full} agar tim bisa membuat konten diskon dengan cepat tanpa merusak identitas brand.',need:'Paket template mencakup post promo, story, dan banner dengan area teks yang mudah diganti serta variasi untuk beberapa jenis penawaran.',con:'dan template akan dipakai admin non-desainer, jadi harus mudah diedit',del:['Audit gaya visual dan aturan pemakaian','6 template post promo','6 template story','Template banner untuk marketplace atau situs','Panduan penggantian teks dan foto','Contoh penerapan pada tiga penawaran berbeda'],res:'Paket template promo yang bisa diedit tim non-desainer, lengkap dengan panduan pakai.',sk:['Desain sistem','Template','Komunikasi visual','Dokumentasi','Konsistensi brand'],tl:['Canva','Figma','Photoshop']}]},
+ {id:'ux',code:'UX',name:'UI/UX Design',desc:'Aplikasi, dashboard & alur',tags:['#uiux','#uidesign','#figma'],mock:'mockup ponsel atau laptop dengan layar aplikasi',
+  probs:['banyak pengguna berhenti di tengah proses karena langkahnya membingungkan','tampilan aplikasinya dibuat tanpa panduan sehingga antarmukanya tidak konsisten'],
+  proj:[
+   {t:'Desain Aplikasi Mobile',mis:'Rancang aplikasi mobile {full} yang membuat pelanggan mudah {cta} langsung dari ponsel.',need:'Aplikasi harus memuat alur onboarding, beranda, pencarian atau katalog, halaman detail, dan proses transaksi, dengan komponen yang konsisten.',con:'dan pengguna utamanya awam teknologi sehingga alur harus sependek mungkin',del:['Riset singkat dan persona pengguna','User flow dari buka aplikasi sampai transaksi','Wireframe 8 layar utama','Desain visual high-fidelity','Prototipe klik di Figma','Panduan komponen dan state dasar'],res:'Desain aplikasi mobile 8 layar dengan prototipe klik, siap dijadikan studi kasus UI/UX.',sk:['User flow','Wireframing','UI mobile','Prototyping','Riset pengguna'],tl:['Figma','FigJam','Maze']},
+   {t:'Dashboard Pelanggan',mis:'Desain dashboard untuk pelanggan {full} agar mereka bisa memantau pesanan dan riwayat tanpa menghubungi admin.',need:'Dashboard memuat ringkasan, daftar pesanan dengan filter dan status, halaman detail, serta pengaturan akun, dan nyaman dipakai di desktop maupun ponsel.',con:'dan status pesanan harus terbaca dalam sekali lihat',del:['Pemetaan tugas utama pengguna','Wireframe tiga halaman inti','Desain tabel, filter, dan status','Desain versi desktop dan mobile','Prototipe klik alur melacak pesanan','Panduan komponen dan warna status'],res:'Desain dashboard responsif dengan prototipe, siap dipamerkan sebagai studi kasus dashboard.',sk:['Arsitektur informasi','Desain tabel dan data','UI responsif','Prototyping','Sistem komponen'],tl:['Figma','FigJam','Notion']},
+   {t:'Redesign Alur Pemesanan',mis:'Perbaiki alur pemesanan {full} supaya lebih sedikit pelanggan yang berhenti sebelum selesai {cta}.',need:'Redesign harus menyederhanakan formulir, memperjelas langkah, menampilkan ringkasan biaya, dan menangani kondisi gagal atau kosong.',con:'dan hasil akhir harus disertai perbandingan sebelum dan sesudah dari alur lama',del:['Audit alur lama dan daftar masalah','Peta alur baru','Wireframe langkah demi langkah','Desain high-fidelity beserta state gagal dan sukses','Prototipe klik untuk uji coba','Ringkasan sebelum dan sesudah'],res:'Studi kasus redesign alur dengan perbandingan sebelum dan sesudah serta prototipe klik.',sk:['Audit UX','Desain formulir','Microcopy','Prototyping','Presentasi studi kasus'],tl:['Figma','Maze','Google Docs']}]},
+ {id:'web',code:'WEB',name:'Web Design',desc:'Landing page & website',tags:['#webdesign','#landingpage','#uidesign'],mock:'mockup laptop dan ponsel berdampingan',
+  probs:['website-nya dibangun beberapa tahun lalu dan belum pernah diperbarui, sehingga tampil lambat dan sulit dibaca di ponsel','halamannya tidak punya ajakan yang jelas sehingga pengunjung dari media sosial sering pergi tanpa melakukan apa pun'],
+  proj:[
+   {t:'Redesign Homepage Website',mis:'Rancang ulang homepage website {full} agar pengunjung mobile mudah {cta}.',need:'Desain harus mencakup hero section, kategori layanan atau produk, ajakan bertindak utama, bukti sosial seperti ulasan pelanggan, dan informasi kontak, serta dibuat responsif untuk desktop dan mobile.',con:'dan arah visual harus tetap konsisten dengan itu',del:['Moodboard dan panduan gaya visual','Sitemap dan wireframe homepage','Mockup hero section dan kategori (desktop)','Mockup homepage lengkap versi mobile','Prototipe klikabel alur utama','Panduan komponen (style guide) dasar'],res:'File Figma homepage desktop dan mobile beserta prototipe klikabel dan style guide, siap dipajang sebagai studi kasus redesign.',sk:['Hierarki konten','Layout responsif','UX mobile','Desain CTA','Visual branding'],tl:['Figma','Google Docs','Maze']},
+   {t:'Landing Page Promo',mis:'Buat landing page promo {full} yang mengubah pengunjung iklan menjadi orang yang {cta}.',need:'Halaman memuat hero dengan penawaran jelas, manfaat, bukti sosial, FAQ, dan formulir atau tombol aksi yang muncul berulang di titik yang tepat.',con:'dan halaman harus ringan serta cepat dimuat di jaringan seluler',del:['Kerangka konten dan alur halaman','Wireframe versi mobile dan desktop','Desain hero dan bagian manfaat','Desain bagian ulasan dan FAQ','Desain formulir dengan state error dan sukses','Spesifikasi serah terima untuk developer'],res:'Desain landing page lengkap dengan catatan serah terima, siap dijadikan studi kasus konversi.',sk:['Desain konversi','Copy visual','Layout responsif','Serah terima developer','Tipografi web'],tl:['Figma','WordPress','Canva']},
+   {t:'Website Profil Usaha',mis:'Rancang website profil {full} untuk membangun kepercayaan calon pelanggan yang ingin {cta}.',need:'Website terdiri dari beranda, tentang, layanan atau produk, galeri, dan kontak, dengan navigasi yang jelas di ponsel.',con:'dan klien akan mengelola kontennya sendiri lewat WordPress',del:['Peta situs dan struktur navigasi','Wireframe 5 halaman','Desain visual beranda dan halaman layanan','Versi mobile semua halaman','Pedoman konten yang mudah dikelola di WordPress','Prototipe klikabel'],res:'Desain website 5 halaman dengan prototipe dan pedoman konten, siap dipamerkan di portofolio.',sk:['Arsitektur informasi','Layout responsif','Desain untuk CMS','Tipografi web','Branding'],tl:['Figma','WordPress','Elementor']}]},
+ {id:'asset',code:'AST',name:'Marketing Asset',desc:'Iklan, poster & materi promosi',tags:['#marketingasset','#desainiklan','#desaingrafis'],mock:'mockup iklan di feed, poster di dinding, dan tampilan toko online',
+  probs:['iklannya kurang menonjol sehingga kalah dari kompetitor di linimasa','materi promosinya dibuat mendadak dengan gaya yang berbeda-beda setiap kampanye'],
+  proj:[
+   {t:'Paket Iklan Digital',mis:'Rancang paket aset iklan digital {full} yang membuat orang berhenti menggulir dan {cta}.',need:'Paket memuat iklan statis dan carousel dalam beberapa ukuran, dengan satu pesan utama dan tiga variasi visual untuk diuji.',con:'dan semua ukuran harus tetap terbaca meski dilihat kecil di ponsel',del:['Pesan utama dan arah visual','3 variasi konsep iklan','Iklan statis ukuran 1:1 dan 4:5','Iklan story ukuran 9:16','Carousel 4 slide','Berkas sumber dan panduan penamaan file'],res:'Paket aset iklan multi ukuran dengan variasi uji, siap dipamerkan sebagai studi kasus aset pemasaran.',sk:['Desain iklan','Hierarki pesan','Variasi uji','Format multi ukuran','Tipografi'],tl:['Figma','Photoshop','Canva']},
+   {t:'Poster dan Brosur Promosi',mis:'Buat poster dan brosur promosi {full} yang menarik perhatian dan mengajak orang {cta}.',need:'Paket terdiri dari satu poster A3, satu brosur lipat tiga, dan versi digital untuk dibagikan lewat WhatsApp.',con:'dan materi harus terbaca dari jarak dua sampai tiga meter',del:['Konsep kreatif dan moodboard','Desain poster A3','Desain brosur lipat tiga','Versi digital ringan untuk WhatsApp','Spesifikasi cetak dan file siap kirim','Mockup poster dan brosur'],res:'Poster dan brosur dengan spesifikasi cetak serta mockup, siap dipamerkan sebagai studi kasus materi promosi.',sk:['Desain cetak','Tata letak','Hierarki visual','Mode warna CMYK','Mockup'],tl:['Illustrator','InDesign','Canva']},
+   {t:'Materi Promo Marketplace',mis:'Siapkan materi promo marketplace {full} agar toko online tampil meyakinkan dan lebih banyak orang {cta}.',need:'Materi mencakup banner toko, gambar utama produk, infografis keunggulan, dan template poster promo flash sale yang konsisten.',con:'dan gambar harus mengikuti batas ukuran dan aturan tampilan marketplace',del:['Audit tampilan toko saat ini','Banner toko dan banner kategori','Gambar utama untuk 3 produk unggulan','Infografis keunggulan produk','Template promo flash sale','Panduan pemakaian untuk admin toko'],res:'Paket materi marketplace yang konsisten, siap dipamerkan sebagai studi kasus aset penjualan.',sk:['Desain e-commerce','Infografis','Konsistensi brand','Template','Komunikasi visual'],tl:['Figma','Photoshop','Canva']}]},
+ {id:'cd',code:'CDR',name:'Creative Director',desc:'Konsep, arahan & kepemimpinan',tags:['#creativedirector','#artdirection','#brandstrategy'],mock:'papan presentasi konsep, key visual, dan contoh penerapan lintas kanal',
+  probs:['kampanyenya berjalan tanpa ide besar sehingga tiap kanal terlihat berbeda','timnya banyak desainer tetapi arah kreatifnya belum satu suara'],
+  proj:[
+   {t:'Konsep Kampanye Terpadu',mis:'Rumuskan ide besar kampanye {full} dan arahkan penerapannya di semua kanal agar mengajak orang {cta}.',need:'Konsep memuat insight audiens, ide besar, tagline, key visual, dan rencana penerapan di media sosial, web, serta materi cetak.',con:'dan konsep harus bisa dijalankan oleh tim kecil dengan anggaran terbatas',del:['Insight audiens dan tantangan kreatif','3 opsi ide besar beserta alasan memilih satu','Tagline dan nada komunikasi','Key visual utama','Contoh penerapan di media sosial, web, dan cetak','Deck konsep 10 slide untuk presentasi ke klien'],res:'Deck konsep kampanye dengan key visual dan contoh penerapan lintas kanal, siap dipamerkan sebagai studi kasus kepemimpinan kreatif.',sk:['Konsep kreatif','Art direction','Storytelling','Presentasi ke klien','Berpikir strategis'],tl:['Figma','PowerPoint','Notion']},
+   {t:'Art Direction dan Brand Guideline',mis:'Tetapkan arah visual dan brand guideline {full} agar semua desainer dan vendor menghasilkan tampilan yang seragam.',need:'Guideline mencakup prinsip kreatif, logo, warna, tipografi, gaya foto dan ilustrasi, contoh benar dan salah, serta aturan penerapan di berbagai media.',con:'dan guideline harus bisa dipahami vendor yang belum pernah bertemu tim',del:['Prinsip kreatif dan kata kunci brand','Moodboard arah visual','Aturan logo, warna, dan tipografi','Gaya foto dan ilustrasi','Contoh benar dan salah dalam penerapan','Brand guideline 12 sampai 16 halaman'],res:'Brand guideline lengkap dengan contoh penerapan, siap diunggah sebagai studi kasus art direction.',sk:['Art direction','Sistem desain','Dokumentasi','Konsistensi brand','Komunikasi visual'],tl:['Figma','Illustrator','Notion']},
+   {t:'Review Karya dan Arahan Tim',mis:'Pimpin review desain untuk {full}: nilai tiga karya fiktif dari tim, beri arahan, dan pastikan hasil akhirnya selaras dengan strategi.',need:'Kamu menilai tiga desain buatan anggota tim fiktif berdasarkan brief, memberi umpan balik yang jelas, dan menyusun arahan revisi yang bisa langsung dikerjakan.',con:'dan umpan balik harus spesifik, bisa ditindaklanjuti, serta menghargai usaha tim',del:['Brief dan kriteria penilaian yang jelas','Tiga karya fiktif sebagai bahan review','Umpan balik tertulis untuk tiap karya','Arahan revisi yang diprioritaskan','Karya hasil revisi yang sudah diperbaiki','Rangkuman pelajaran untuk tim'],res:'Dokumen review beserta karya sebelum dan sesudah revisi, siap dijadikan konten tentang cara memimpin tim desain.',sk:['Memberi umpan balik','Penilaian desain','Komunikasi tim','Penetapan prioritas','Kepemimpinan'],tl:['Figma','Notion','Google Docs']}]}
+];
+const IC={asset:'mkt'};CATS.forEach(c=>c.icon=ICON[IC[c.id]||c.id]);
+
+const DL=[3,7,10,14,21,30];
+const LX={
+ 'Senior':{tag:'#seniordesigner',role:'Kamu bertindak sebagai senior designer yang bertanggung jawab penuh atas kualitas eksekusi dan alasan di balik tiap keputusan visual.',
+  focus:['Eksekusi rapi sampai detail terkecil','Setiap keputusan visual punya alasan yang bisa dijelaskan','Bekerja mandiri tanpa banyak arahan'],
+  extra:['Rasional desain: alasan tiap keputusan visual','Studi kasus proses satu halaman'],
+  lines:['Setiap keputusan visual harus punya alasan yang bisa dijelaskan.','Detail kecil yang membedakan karya baik dari karya matang.','Aku belajar bekerja mandiri tanpa menunggu arahan.']},
+ 'Lead':{tag:'#designlead',role:'Kamu bertindak sebagai design lead yang menyiapkan arahan untuk dua desainer junior fiktif dan menjaga kualitas hasil akhir tim.',
+  focus:['Menerjemahkan brief menjadi arahan yang jelas untuk tim','Menetapkan prioritas dan pembagian kerja','Menjaga kualitas lewat review yang spesifik'],
+  extra:['Brief arahan untuk dua desainer junior fiktif','Daftar periksa review kualitas hasil tim'],
+  lines:['Hasil kerja harus bisa dilanjutkan tim tanpa aku mendampingi terus.','Umpan balik yang baik itu spesifik dan bisa langsung dikerjakan.','Memimpin berarti menentukan apa yang dikerjakan lebih dulu.']},
+ 'Creative Director':{tag:'#creativedirector',role:'Kamu bertindak sebagai creative director yang mempresentasikan arah kreatif kepada pemilik brand dan memastikan ide besarnya berjalan di semua kanal.',
+  focus:['Merumuskan ide besar yang menyatukan semua kanal','Mempertahankan arah kreatif di depan klien','Mengaitkan keputusan kreatif dengan tujuan bisnis'],
+  extra:['Presentasi arah kreatif 5 menit untuk pemilik brand','Rencana penerapan dan ukuran keberhasilan lintas kanal'],
+  lines:['Ide besar harus berjalan konsisten di semua kanal.','Keputusan kreatif harus bisa dijelaskan lewat tujuan bisnis.','Arah kreatif yang kuat membuat tim bergerak ke tujuan yang sama.']}
+};
+const BONUS=['Pakai maksimal tiga warna.','Selesaikan tanpa stok foto atau aset berbayar.','Buat satu versi alternatif, misalnya mode gelap atau palet lain.','Rekam proses pengerjaan dalam time-lapse untuk konten Reels.','Buat satu aset teaser untuk diposting sebelum hasil akhir.','Tambahkan perbandingan sebelum dan sesudah.','Presentasikan hasilnya dalam satu carousel Instagram.'];
+const BEH=['Cover dan judul proyek','Ringkasan brief dan tantangan','Moodboard atau riset','Proses dan iterasi','Hasil akhir (gambar utama)','Detail dan variasi','Mockup penerapan','Penutup dan ajakan bekerja sama'];
+
+const $=id=>document.getElementById(id), pick=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const escA=s=>esc(s).replace(/"/g,'&quot;');
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const mono=s=>s.replace(/[^A-Za-z0-9 ]/g,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase()||s[0];
+const fmt=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const fmtS=d=>new Date(d).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+const fmtT=d=>new Date(d).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const DAY=86400000, FINAL='Finalisasi, mockup, dan unggah ke Behance';
+const itemsOf=c=>c.proj.del.concat(LX[c.level].extra);
+
+let cat=CATS[3], spinning=false, count=0, cur=null, level='Senior', day=1;
+let projects=new Map(), openId=null, trkDay=1, confirmDel=false, view='gen';
+let db=null, uid=null, mode='pending', loaded=false, syncMsg='', ready=Promise.resolve();
+const timers={}, inflight={}, recent={};
+const LS='mb-projects-v1';
+
+/* ---------- brief generator ---------- */
+function gen(ind,proj,dl){
+  const [full,short,city,what,offer,ident]=pick(ind.b);
+  const start=new Date(), end=new Date(start.getTime()+dl*DAY);
+  return {cat,ind,proj,dl,B:{full,short,city,what,offer,ident},problem:pick(cat.probs),aud:pick(ind.aud),level,bonus:pick(BONUS),
+    id:'MB-'+cat.code+'-'+String(100+Math.floor(Math.random()*900)),start,end,pid:null};
+}
+function texts(c){
+  const f=s=>s.replace(/\{(\w+)\}/g,(m,k)=>({full:c.B.full,short:c.B.short,cta:c.ind.cta}[k]));
+  const p=c.proj, B=c.B;
+  const title=p.t+' '+B.full;
+  const mission=f(p.mis), need=f(p.need);
+  const overview=B.short+' adalah '+B.what+' di '+B.city+' yang dikenal lewat '+B.offer+', namun '+c.problem+'. Karena itu, '+B.short+' meminta '+p.t.toLowerCase()+' yang baru. Target audiensnya adalah '+c.aud+'. '+need+' Identitas brand yang sudah ada berupa '+B.ident+', '+p.con+'. Seluruh pekerjaan harus selesai dalam '+c.dl+' hari sejak brief diterima. '+LX[c.level].role;
+  const label='CONCEPT PROJECT: brand dan klien fiktif, dibuat untuk latihan portofolio.';
+  const tags=['#conceptproject','#portofoliodesain','#freelancedesigner',...c.cat.tags,c.ind.h].join(' ');
+  const brief=['BRIEF '+c.id,title,'Bidang: '+c.cat.name+' | Industri: '+c.ind.n+' | Target: '+c.level+' | Deadline: '+c.dl+' hari','','MISI',mission,'','PROJECT OVERVIEW',overview,'','DELIVERABLES',...itemsOf(c).map(x=>'- '+x),'','HASIL AKHIR',p.res,'','FOKUS LEVEL '+c.level.toUpperCase(),...LX[c.level].focus.map(x=>'- '+x),'','SKILLS: '+p.sk.join(', '),'TOOLS: '+p.tl.join(', '),'TANTANGAN BONUS: '+c.bonus,'JADWAL: '+fmt(c.start)+' sampai '+fmt(c.end),'',label].join('\n');
+  const caption='Concept project: '+title+'\n\nBrief-nya: '+mission+'\n\nTantangannya, '+B.short+' '+c.problem+'. Aku kerjakan dalam '+c.dl+' hari dengan fokus pada '+p.sk[0].toLowerCase()+' dan '+p.sk[1].toLowerCase()+'.\n\nGeser untuk melihat prosesnya, dari '+p.del[0].toLowerCase()+' sampai '+p.del[p.del.length-1].toLowerCase()+'.\n\n*Brand dan klien fiktif, dibuat untuk latihan portofolio.\n\nTertarik berdiskusi soal proyekmu? Kirim DM.\n\n'+tags;
+  const behance=title+'\n\nCONCEPT PROJECT. Brand dan klien fiktif untuk latihan portofolio.\n\nRINGKASAN\n'+mission+'\n\nTANTANGAN\n'+cap(c.problem)+'.\n\nPROSES\n- '+p.del[0]+'\n- '+p.del[1]+'\n- '+p.del[2]+'\n\nHASIL AKHIR\n'+p.res+'\n\nPERAN: '+c.cat.name+'\nDURASI: '+c.dl+' hari\nTOOLS: '+p.tl.join(', ');
+  return {title,mission,overview,label,tags,brief,caption,behance};
+}
+function dayTexts(c,k,total,task,next){
+  const L=LX[c.level], focus=L.lines[k%L.lines.length], t=c.proj.t+' '+c.B.full, low=task.toLowerCase();
+  const tags=['#day'+k,'#conceptproject',...c.cat.tags.slice(0,2),L.tag].join(' ');
+  const ig='Day '+k+'/'+total+' | '+t+'\n\nHari ini: '+task+'.\n\n'+focus+'\n\nTarget besarku adalah naik ke level '+c.level+'. Aku dokumentasikan prosesnya di sini supaya bisa dinilai dan dikritik.\n\nBesok: '+next+'.\n\n*Concept project, brand dan klien fiktif.\n\n'+tags;
+  const tt='HOOK (0 sampai 3 detik)\nTeks di layar: "Day '+k+': '+task+'"\n\nADEGAN\n1. Time-lapse layar kerja (5 sampai 8 detik)\n2. Tunjukkan hasil hari ini, sebelum dan sesudah (5 detik)\n3. Jelaskan satu keputusan desain beserta alasannya (10 detik)\n4. Tutup dengan rencana besok: '+next+' (3 detik)\n\nVOICE OVER\n"Day '+k+' dari '+total+' menuju '+c.level+'. Hari ini aku mengerjakan '+low+'. '+focus+'"\n\nCAPTION\nDay '+k+' concept project '+c.cat.name.toLowerCase()+', brand fiktif. #day'+k+' #conceptproject '+L.tag;
+  const th='Day '+k+'/'+total+' menuju '+c.level+'.\n\nHari ini: '+task+'.\n\n'+focus+'\n\nKalau kamu yang mengerjakan '+c.proj.t.toLowerCase()+', bagian mana yang kamu mulai lebih dulu?\n\n#conceptproject';
+  return {ig,tt,th};
+}
+function blk(h,txt,cls){
+  return '<div class="blk '+(cls||'')+'"><div class="blk-h"><h3>'+h+'</h3><button class="btn" type="button" data-t="'+escA(txt)+'">Salin</button></div><pre>'+esc(txt)+'</pre></div>';
+}
+function bindCopies(root){root.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>copyTo(b,b.dataset.t));}
+async function copyTo(btn,txt){
+  const old=btn.textContent;
+  try{await navigator.clipboard.writeText(txt);btn.textContent='Tersalin';}
+  catch(e){
+    try{const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();btn.textContent=ok?'Tersalin':'Pilih teks lalu salin manual';}
+    catch(e2){btn.textContent='Pilih teks lalu salin manual';}
+  }
+  setTimeout(()=>btn.textContent=old,1800);
+}
+function mountDay(host,c,k,onPick,posted){
+  const tasks=itemsOf(c).concat([FINAL]), total=tasks.length;
+  k=Math.max(1,Math.min(k,total));
+  const task=tasks[k-1], next=tasks[k]||'Bagikan hasil akhir dan refleksi';
+  const dt=dayTexts(c,k,total,task,next);
+  host.innerHTML='<div class="day"><div class="blk-h"><h3>Konten harian: Day '+k+' dari '+total+'</h3></div>'+
+   '<p class="small" style="margin:0">Satu pekerjaan per hari. Unggah progresnya sebagai seri Day 1, Day 2, dan seterusnya di Instagram, TikTok, dan Threads. Kalau deadline pendek, gabungkan dua hari jadi satu.</p>'+
+   '<div class="days">'+tasks.map((t,i)=>'<button type="button" class="dbtn'+(i+1===k?' on':'')+(posted&&posted[i]?' posted':'')+'" data-d="'+(i+1)+'">Day '+(i+1)+'</button>').join('')+'</div>'+
+   '<p class="today"><b>Hari ini:</b> '+esc(task)+'</p>'+
+   '<div class="blocks">'+blk('Caption Instagram',dt.ig,'wide')+blk('Skrip TikTok',dt.tt)+blk('Post Threads',dt.th)+'</div></div>';
+  host.querySelectorAll('.dbtn').forEach(b=>b.onclick=()=>onPick(+b.dataset.d));
+  bindCopies(host);
+}
+function renderDay(){mountDay($('daySec'),cur,day,k=>{day=k;renderDay();});}
+
+function render(){
+  const c=cur, t=texts(c), p=c.proj, items=itemsOf(c), started=!!(c.pid&&projects.has(c.pid));
+  $('out').innerHTML=
+  '<div class="step-h"><b>3</b>Brief kamu</div>'+
+  '<article class="case">'+
+   '<div class="case-head"><div class="case-main">'+
+    '<div class="chips"><span class="chip solid">'+esc(p.t)+'</span><span class="chip">Target '+c.level+'</span><span class="chip dark">'+c.dl+' hari</span><span class="chip id">#'+c.id+'</span></div>'+
+    '<div class="crumb">'+esc(c.cat.name)+' / '+esc(c.ind.n)+'</div>'+
+    '<h2>'+esc(t.title)+'</h2></div>'+
+    '<div class="tile" aria-hidden="true">'+c.cat.icon+'</div></div>'+
+   '<div class="case-body"><div class="left">'+
+    '<div class="mission"><h3>Misi</h3><p>'+esc(t.mission)+'</p></div>'+
+    '<h3>Project overview</h3><div class="overview">'+esc(t.overview)+'</div>'+
+    '<h3>Hasil akhir</h3><p class="small">'+esc(p.res)+'</p>'+
+    '<div class="mission lv"><h3>Fokus level '+c.level+'</h3><ul>'+LX[c.level].focus.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div></div>'+
+    '<aside class="right">'+
+     '<h3>Deliverables · '+items.length+' item</h3>'+
+     '<ul class="plain">'+items.map((d,i)=>'<li>'+esc(d)+(i>=p.del.length?' <em class="up">naik level</em>':'')+'</li>').join('')+'</ul>'+
+     '<h3>Jadwal</h3><p class="dates">'+c.dl+' hari sejak dimulai</p>'+
+     '<h3>Tantangan bonus</h3><p class="small">'+esc(c.bonus)+'</p>'+
+     '<h3>Skills</h3><div class="pills">'+p.sk.map(s=>'<span class="pill">'+esc(s)+'</span>').join('')+'</div>'+
+     '<h3>Tools</h3><div class="pills">'+p.tl.map(s=>'<span class="pill">'+esc(s)+'</span>').join('')+'</div>'+
+    '</aside></div>'+
+   '<div class="case-foot"><button class="btn main" type="button" id="startBtn">'+(started?'Buka di tracker':'Mulai kerjakan brief ini')+'</button><button class="btn" type="button" id="cpBrief">Salin brief</button><button class="btn" type="button" id="reroll">Acak brand lain</button>'+
+   '<p class="hint">'+(started?'Brief ini sudah dimulai dan ada di Tracker.':'Pilih brief ini untuk mulai. Jadwal dihitung dari hari kamu menekan tombol, lalu progresnya bisa dilacak di Tracker.')+'</p></div>'+
+  '</article>'+
+  '<div class="kit"><h2>Kit showcase</h2><p>Bahan siap pakai untuk mengunggah proyek ini ke Instagram dan Behance. Selalu cantumkan label concept project agar portofoliomu tetap jujur dan dipercaya klien.</p>'+
+   '<div id="daySec"></div><div class="blocks">'+
+    blk('Label wajib',t.label)+
+    blk('Hashtag',t.tags)+
+    blk('Caption hasil akhir (Instagram)',t.caption,'wide')+
+    blk('Deskripsi Behance',t.behance,'wide')+
+    '<div class="blk"><div class="blk-h"><h3>Urutan gambar di Behance</h3></div><ol>'+BEH.map(x=>'<li>'+x+'</li>').join('')+'</ol></div>'+
+    '<div class="blk"><div class="blk-h"><h3>Ide mockup</h3></div><p class="small" style="margin:0">Pasang hasil kerja di '+esc(c.cat.mock)+'. Tampilkan juga satu gambar proses agar klien melihat cara berpikirmu.</p></div>'+
+   '</div></div>';
+  $('cpBrief').onclick=()=>copyTo($('cpBrief'),t.brief);
+  $('reroll').onclick=()=>{cur=gen(c.ind,c.proj,c.dl);render();};
+  $('startBtn').onclick=()=>{if(started){openId=c.pid;trkDay=1;setView('trk');}else startBrief();};
+  bindCopies($('out'));
+  renderDay();
+}
+
+/* ---------- storage ---------- */
+function localLoad(){try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(p=>projects.set(p.id,p));}catch(e){}}
+function localSave(){localStorage.setItem(LS,JSON.stringify([...projects.values()]));}
+function setSync(m){syncMsg=m;const e=$('sync');if(e)e.textContent=m;}
+function persist(id){
+  recent[id]=Date.now();
+  clearTimeout(timers[id]);
+  timers[id]=setTimeout(()=>flush(id),450);
+}
+async function flush(id){
+  await ready;
+  if(inflight[id]){timers[id]=setTimeout(()=>flush(id),300);return;}
+  delete timers[id];
+  const p=projects.get(id);if(!p)return;
+  inflight[id]=true;setSync('Menyimpan…');
+  try{
+    if(mode==='db')await db.collection('data/users/'+uid).doc(id).set(JSON.parse(JSON.stringify(p)));
+    else localSave();
+    setSync('Tersimpan');
+  }catch(e){setSync('Gagal menyimpan. Perubahan dicoba lagi saat kamu mengubah sesuatu.');}
+  inflight[id]=false;recent[id]=Date.now();
+}
+async function removeProject(id){
+  projects.delete(id);recent[id]=Date.now();clearTimeout(timers[id]);delete timers[id];
+  await ready;
+  try{
+    if(mode==='db')await db.collection('data/users/'+uid).doc(id).delete();else localSave();
+    setSync('Dihapus');
+  }catch(e){setSync('Gagal menghapus. Coba lagi.');}
+}
+function subscribe(){
+  const lt=setTimeout(()=>{if(!loaded){setSync('Data belum bisa dijangkau. Coba muat ulang nanti.');}},10000);
+  try{
+    db.collection('data/users/'+uid).onSnapshot(snap=>{
+      loaded=true;clearTimeout(lt);
+      const seen=new Set();
+      snap.docs.forEach(d=>{
+        const x=d.data();if(!x||x.kind!=='project')return;
+        seen.add(d.id);
+        if(timers[d.id]||inflight[d.id])return;
+        const o=JSON.parse(JSON.stringify(x));o.id=d.id;projects.set(d.id,o);
+      });
+      if(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites){
+        [...projects.keys()].forEach(id=>{if(!seen.has(id)&&!timers[id]&&!inflight[id]&&Date.now()-(recent[id]||0)>8000)projects.delete(id);});
+      }
+      updateCount();softRender();
+    },err=>{setSync('Tidak bisa memuat data ('+err.code+').');});
+  }catch(e){setSync('Tidak bisa memuat data.');}
+}
+async function initStore(){
+  let d=null,u=null;
+  try{if(window.claude&&window.claude.use){d=await claude.use('db');u=await claude.use('user');}}catch(e){}
+  try{if(d&&u)uid=await u.id();}catch(e){}
+  if(d&&uid){db=d;mode='db';subscribe();}
+  else{mode='local';loaded=true;localLoad();updateCount();softRender();}
+}
+
+/* ---------- tracker ---------- */
+function cOf(p){
+  const ct=CATS.find(x=>x.id===p.catId), ind=IND.find(x=>x.n===p.indN), proj=ct&&ct.proj.find(x=>x.t===p.projT);
+  if(!ct||!ind||!proj)return null;
+  return {cat:ct,ind,proj,dl:p.dl,B:p.B,problem:p.problem,aud:p.aud,level:p.level,bonus:p.bonus,id:p.code,start:new Date(p.startMs),end:new Date(p.endMs)};
+}
+function startBrief(){
+  const c=cur, items=itemsOf(c), now=Date.now();
+  const id='p'+now.toString(36)+Math.floor(Math.random()*46656).toString(36);
+  const p={kind:'project',v:1,id,title:texts(c).title,catId:c.cat.id,catName:c.cat.name,indN:c.ind.n,projT:c.proj.t,dl:c.dl,level:c.level,B:c.B,problem:c.problem,aud:c.aud,bonus:c.bonus,code:c.id,
+    startMs:now,endMs:now+c.dl*DAY,status:'berjalan',finishMs:0,done:items.map(()=>0),posted:items.map(()=>0).concat([0]),notes:'',links:{bh:'',ig:'',tt:'',th:''},log:[{ts:now,t:'Brief dimulai'}]};
+  projects.set(id,p);c.pid=id;persist(id);updateCount();
+  render();
+  openId=id;trkDay=1;setView('trk');
+}
+function dueInfo(p){
+  if(p.status==='selesai')return {t:'Selesai '+fmtS(p.finishMs||p.endMs),c:'ok'};
+  const d=Math.ceil((p.endMs-Date.now())/DAY);
+  if(d>2)return {t:'Sisa '+d+' hari',c:''};
+  if(d>0)return {t:'Sisa '+d+' hari',c:'warn'};
+  if(d===0)return {t:'Jatuh tempo hari ini',c:'warn'};
+  return {t:'Terlambat '+(-d)+' hari',c:'late'};
+}
+function updateCount(){$('trkN').textContent=[...projects.values()].filter(p=>p.status!=='selesai').length;}
+function logAdd(p,t){p.log.unshift({ts:Date.now(),t});if(p.log.length>40)p.log.length=40;}
+function stats(){
+  let act=0,fin=0,dn=0,tot=0,pn=0,pt=0;
+  projects.forEach(p=>{if(p.status==='selesai')fin++;else act++;tot+=p.done.length;dn+=p.done.filter(Boolean).length;pt+=p.posted.length;pn+=p.posted.filter(Boolean).length;});
+  return {act,fin,dn,tot,pn,pt};
+}
+function cardHTML(p){
+  const dn=p.done.filter(Boolean).length, tot=p.done.length, pn=p.posted.filter(Boolean).length, due=dueInfo(p);
+  return '<button type="button" class="pc" data-act="open" data-id="'+p.id+'"><div class="chips"><span class="chip solid">'+esc(p.catName||'')+'</span><span class="chip">'+esc(p.level)+'</span><span class="chip '+due.c+'">'+esc(due.t)+'</span></div>'+
+   '<h3 class="pc-t">'+esc(p.title)+'</h3><div class="bar"><i style="width:'+Math.round(dn/tot*100)+'%"></i></div>'+
+   '<div class="pc-m"><span>'+dn+'/'+tot+' deliverable</span><span>'+pn+'/'+p.posted.length+' konten</span></div></button>';
+}
+function storeNote(){
+  if(mode==='db')return 'Tersimpan di akunmu dan privat, hanya kamu yang bisa melihat.';
+  if(mode==='local')return 'Mode lokal: tersimpan di browser ini saja.';
+  return 'Menyiapkan penyimpanan…';
+}
+function dashHTML(){
+  const s=stats(), list=[...projects.values()].sort((a,b)=>b.startMs-a.startMs);
+  const run=list.filter(p=>p.status!=='selesai'), fin=list.filter(p=>p.status==='selesai');
+  const pct=s.tot?Math.round(s.dn/s.tot*100):0;
+  let h='<div class="trk-top"><div><h2 class="big">Tracker</h2><div class="sync">'+storeNote()+' <span id="sync">'+esc(syncMsg)+'</span></div></div><button class="btn main" type="button" data-act="goGen">Putar brief baru</button></div>';
+  h+='<div class="stats"><div class="stat"><b>'+s.act+'</b><span>Sedang dikerjakan</span></div><div class="stat"><b>'+s.fin+'</b><span>Selesai</span></div><div class="stat"><b>'+pct+'%</b><span>Deliverable selesai ('+s.dn+'/'+s.tot+')</span></div><div class="stat"><b>'+s.pn+'</b><span>Konten sudah diposting dari '+s.pt+'</span></div></div>';
+  if(!list.length){
+    const wait=(mode==='pending'||(mode==='db'&&!loaded));
+    h+='<div class="empty"><h3 class="sec-t">'+(wait?'Memuat':'Belum ada brief')+'</h3><p>'+(wait?'Mengambil brief yang pernah kamu mulai.':'Putar mesinnya, pilih brief yang cocok, lalu tekan Mulai kerjakan. Brief itu akan muncul di sini dengan jadwal, checklist, dan rencana konten hariannya.')+'</p>'+(wait?'':'<button class="btn main" type="button" data-act="goGen">Buka Mesin Brief</button>')+'</div>';
+    return h;
+  }
+  if(run.length)h+='<h3 class="sec-t">Sedang dikerjakan</h3><div class="pcs">'+run.map(cardHTML).join('')+'</div>';
+  if(fin.length)h+='<h3 class="sec-t">Selesai</h3><div class="pcs">'+fin.map(cardHTML).join('')+'</div>';
+  return h;
+}
+function detailHTML(p){
+  const c=cOf(p);
+  const back='<div><button class="btn" type="button" data-act="back">← Semua brief</button></div>';
+  if(!c)return back+'<div class="card"><h3>Brief tidak bisa dibuka</h3><p>Data brief ini dibuat dengan versi lama mesin. Kamu masih bisa menghapusnya.</p><div class="acts"><button class="btn danger" type="button" data-act="del">'+(confirmDel?'Yakin hapus?':'Hapus brief')+'</button></div></div>';
+  const t=texts(c), items=itemsOf(c), tasks=items.concat([FINAL]);
+  const dn=p.done.filter(Boolean).length, pct=Math.round(dn/items.length*100), due=dueInfo(p), all=dn===items.length;
+  const fin=p.status==='selesai';
+  let h=back+'<div class="case"><div class="case-head"><div class="case-main"><div class="chips"><span class="chip solid">'+esc(p.projT)+'</span><span class="chip">Target '+esc(p.level)+'</span><span class="chip '+due.c+'">'+esc(due.t)+'</span><span class="chip id">#'+esc(p.code)+'</span></div><div class="crumb">'+esc(c.cat.name)+' / '+esc(c.ind.n)+'</div><h2>'+esc(t.title)+'</h2></div><div class="tile" aria-hidden="true">'+c.cat.icon+'</div></div></div>';
+  if(all&&!fin)h+='<div class="banner"><span>Semua deliverable sudah selesai. Tandai proyek selesai setelah hasil akhirnya kamu unggah.</span><button class="btn main" type="button" data-act="finish">Tandai selesai</button></div>';
+  h+='<div class="mini"><div class="stat"><b class="sm">'+fmtS(p.startMs)+'</b><span>Mulai</span></div><div class="stat"><b class="sm">'+fmtS(p.endMs)+'</b><span>Target selesai</span></div><div class="stat"><b class="sm">'+pct+'%</b><span>'+dn+' dari '+items.length+' deliverable</span></div></div><div class="bar"><i style="width:'+pct+'%"></i></div>';
+  h+='<details class="card"><summary>Lihat brief lengkap</summary><div class="mission"><h3 class="sec-t">Misi</h3><p>'+esc(t.mission)+'</p></div><p class="small">'+esc(t.overview)+'</p><p class="small"><b>Hasil akhir:</b> '+esc(c.proj.res)+'</p><p class="small"><b>Tantangan bonus:</b> '+esc(p.bonus)+'</p><div class="pills">'+c.proj.tl.map(x=>'<span class="pill">'+esc(x)+'</span>').join('')+'</div></details>';
+  h+='<div class="grid2"><div class="card"><h3>Deliverables · '+dn+'/'+items.length+'</h3><ul class="list">'+items.map((d,i)=>'<li><label><input type="checkbox" data-dl="'+i+'"'+(p.done[i]?' checked':'')+'><span>'+esc(d)+(i>=c.proj.del.length?' <em class="up">naik level</em>':'')+(p.done[i]?'<small>Selesai '+fmtT(p.done[i])+'</small>':'')+'</span></label></li>').join('')+'</ul></div>';
+  h+='<div class="card"><h3>Rencana konten · '+p.posted.filter(Boolean).length+'/'+tasks.length+' diposting</h3><ul class="list">'+tasks.map((d,i)=>'<li class="plan"><button type="button" class="dbtn'+(i+1===trkDay?' on':'')+(p.posted[i]?' posted':'')+'" data-act="day" data-d="'+(i+1)+'">Day '+(i+1)+'</button><span>'+esc(d)+'</span><label class="pst"><input type="checkbox" data-post="'+i+'"'+(p.posted[i]?' checked':'')+'>diposting</label></li>').join('')+'</ul></div></div>';
+  h+='<div id="trkDay"></div>';
+  h+='<div class="card"><h3>Tautan hasil</h3><div class="links"><label class="lab">Behance<input class="inp" data-link="bh" inputmode="url" value="'+escA(p.links.bh||'')+'" placeholder="https://"></label><label class="lab">Instagram<input class="inp" data-link="ig" inputmode="url" value="'+escA(p.links.ig||'')+'" placeholder="https://"></label><label class="lab">TikTok<input class="inp" data-link="tt" inputmode="url" value="'+escA(p.links.tt||'')+'" placeholder="https://"></label><label class="lab">Threads<input class="inp" data-link="th" inputmode="url" value="'+escA(p.links.th||'')+'" placeholder="https://"></label></div>'+
+    '<label class="lab">Catatan<textarea class="inp" data-notes placeholder="Kendala, keputusan desain, hal yang dipelajari">'+esc(p.notes||'')+'</textarea></label></div>';
+  h+='<div class="card"><h3>Aktivitas</h3><ul class="log">'+p.log.slice(0,12).map(l=>'<li><span>'+fmtT(l.ts)+'</span>'+esc(l.t)+'</li>').join('')+'</ul></div>';
+  h+='<div class="acts">'+(fin?'<button class="btn" type="button" data-act="reopen">Buka kembali</button>':'<button class="btn main" type="button" data-act="finish">Tandai selesai</button>')+'<button class="btn danger" type="button" data-act="del">'+(confirmDel?'Yakin hapus? Tekan sekali lagi':'Hapus brief')+'</button></div><div class="sync"><span id="sync">'+esc(syncMsg)+'</span></div>';
+  return h;
+}
+function renderTrk(){
+  const trk=$('viewTrk'), p=openId&&projects.get(openId);
+  if(openId&&!p)openId=null;
+  trk.innerHTML='<div class="trk">'+(p?detailHTML(p):dashHTML())+'</div>';
+  if(p){const c=cOf(p);if(c)mountDay($('trkDay'),c,trkDay,k=>{trkDay=k;renderTrk();},p.posted);}
+  bindCopies(trk);
+  updateCount();
+}
+function softRender(){
+  if(view!=='trk')return;
+  const a=document.activeElement;
+  if(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT')&&$('viewTrk').contains(a))return;
+  renderTrk();
+}
+function setView(v,noHash){
+  view=v;
+  $('viewGen').hidden=v!=='gen';$('viewTrk').hidden=v!=='trk';
+  $('tabGen').classList.toggle('on',v==='gen');$('tabTrk').classList.toggle('on',v==='trk');
+  $('tabGen').setAttribute('aria-selected',v==='gen');$('tabTrk').setAttribute('aria-selected',v==='trk');
+  if(v==='trk')renderTrk();
+  if(!noHash){const h=v==='trk'?'#tracker':'#brief';if(location.hash!==h)location.hash=h;}
+  window.scrollTo(0,0);
+}
+const trkEl=$('viewTrk');
+trkEl.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act, p=openId&&projects.get(openId);
+  if(a==='open'){openId=t.dataset.id;trkDay=1;confirmDel=false;renderTrk();window.scrollTo(0,0);}
+  else if(a==='back'){openId=null;confirmDel=false;renderTrk();}
+  else if(a==='goGen'){setView('gen');}
+  else if(a==='day'){trkDay=+t.dataset.d;renderTrk();}
+  else if(a==='finish'&&p){p.status='selesai';p.finishMs=Date.now();logAdd(p,'Proyek ditandai selesai');persist(p.id);renderTrk();}
+  else if(a==='reopen'&&p){p.status='berjalan';p.finishMs=0;logAdd(p,'Proyek dibuka kembali');persist(p.id);renderTrk();}
+  else if(a==='del'&&p){
+    if(!confirmDel){confirmDel=true;renderTrk();return;}
+    const id=p.id;confirmDel=false;openId=null;removeProject(id);
+    if(cur&&cur.pid===id){cur.pid=null;render();}
+    renderTrk();
+  }
+});
+trkEl.addEventListener('change',e=>{
+  const p=openId&&projects.get(openId);if(!p)return;
+  const c=cOf(p), tasks=c?itemsOf(c).concat([FINAL]):[], i=e.target.dataset;
+  if(i.dl!==undefined){const k=+i.dl;p.done[k]=e.target.checked?Date.now():0;logAdd(p,(e.target.checked?'Selesai: ':'Dibuka lagi: ')+(tasks[k]||'deliverable'));persist(p.id);renderTrk();}
+  else if(i.post!==undefined){const k=+i.post;p.posted[k]=e.target.checked?Date.now():0;logAdd(p,'Day '+(k+1)+(e.target.checked?' diposting':' ditandai belum diposting'));persist(p.id);renderTrk();}
+});
+trkEl.addEventListener('input',e=>{
+  const p=openId&&projects.get(openId);if(!p)return;
+  const i=e.target.dataset;
+  if(i.link){p.links[i.link]=e.target.value;persist(p.id);}
+  else if(i.notes!==undefined){p.notes=e.target.value;persist(p.id);}
+});
+$('tabGen').onclick=()=>setView('gen');
+$('tabTrk').onclick=()=>{openId=null;setView('trk');};
+window.addEventListener('hashchange',()=>{const v=location.hash==='#tracker'?'trk':'gen';if(v!==view)setView(v,true);});
+
+/* ---------- generator controls ---------- */
+function setWin(i,text,land){
+  const w=$('w'+i);
+  w.innerHTML='<div class="mono"></div><div class="txt"></div>';
+  w.firstChild.textContent=i===2?text.split(' ')[0]:mono(text);
+  w.lastChild.textContent=text;
+  w.classList.remove('land');
+  if(land){void w.offsetWidth;w.classList.add('land');}
+}
+function renderCats(){
+  const t=$('track');t.innerHTML='';
+  CATS.forEach(c=>{
+    const b=document.createElement('button');b.className='cat';b.setAttribute('role','radio');
+    b.setAttribute('aria-checked',c===cat);
+    b.innerHTML=c.icon+'<strong></strong><small></small>';
+    b.querySelector('strong').textContent=c.name;b.querySelector('small').textContent=c.desc;
+    b.onclick=()=>{if(spinning)return;cat=c;renderCats();initReels();
+      $('meta').textContent='Bidang '+c.name+' dipilih. Tekan putar untuk mulai.';};
+    t.appendChild(b);
+  });
+}
+function initReels(){setWin(0,IND[0].n);setWin(1,cat.proj[0].t);setWin(2,'14 hari');}
+function renderLvl(){
+  const w=$('lvl');w.innerHTML='';
+  Object.keys(LX).forEach(l=>{
+    const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked',l===level);b.textContent=l;
+    b.onclick=()=>{if(spinning)return;level=l;renderLvl();if(cur){cur=Object.assign({},cur,{level:l,pid:null});render();}};
+    w.appendChild(b);
+  });
+}
+function spin(){
+  if(spinning)return;spinning=true;
+  const go=$('go');go.disabled=true;go.textContent='Memutar…';
+  const ind=pick(IND), proj=pick(cat.proj), dl=pick(DL);
+  const finals=[ind.n,proj.t,dl+' hari'], stops=[900,1500,2100];
+  [0,1,2].forEach(i=>{
+    const w=$('w'+i);w.classList.add('spin');
+    const pool=i===0?IND.map(x=>x.n):i===1?cat.proj.map(x=>x.t):DL.map(d=>d+' hari');
+    const iv=setInterval(()=>setWin(i,pick(pool)),90);
+    setTimeout(()=>{clearInterval(iv);w.classList.remove('spin');setWin(i,finals[i],true);
+      if(i===2){spinning=false;go.disabled=false;go.textContent='Putar lagi';count++;
+        $('meta').textContent='Putaran ke-'+count+' di bidang '+cat.name;
+        day=1;cur=gen(ind,proj,dl);render();
+        $('out').scrollIntoView({behavior:'smooth',block:'start'});}
+    },stops[i]);
+  });
+}
+$('go').onclick=spin;
+$('prev').onclick=()=>$('track').scrollBy({left:-360,behavior:'smooth'});
+$('next').onclick=()=>$('track').scrollBy({left:360,behavior:'smooth'});
+renderCats();initReels();renderLvl();
+cur=gen(IND[0],cat.proj[0],14);render();
+requestAnimationFrame(()=>{const a=document.querySelector('.cat[aria-checked="true"]');a&&a.scrollIntoView({inline:'center',block:'nearest'});});
+setView(location.hash==='#tracker'?'trk':'gen',true);
+ready=initStore();
+</script>
+
+</body>
+</html>
