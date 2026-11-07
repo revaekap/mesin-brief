@@ -188,6 +188,22 @@ p,li{text-wrap:pretty}
 .chip,.dbtn,.tab,.count,.pc-m,.log span,.list small,.dates,.stat,.mini{font-variant-numeric:tabular-nums}
 .blk.wide pre{max-width:72ch}
 .stat b.sm{font-size:var(--fs-lead)}
+.streak{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.streak-n{display:flex;flex-direction:column;gap:8px;min-width:0}
+.streak-b{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.streak-b b{font-family:var(--display);font-weight:800;font-size:var(--fs-num);line-height:1.1;font-variant-numeric:tabular-nums}
+.streak-b span{font-size:var(--fs-ui);color:var(--muted)}
+.streak-n p{margin:0;font-size:var(--fs-ui);max-width:44ch}
+.streak-h{color:var(--muted)}
+.streak-m{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:var(--fs-label);font-weight:700;font-variant-numeric:tabular-nums}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,auto);grid-auto-columns:minmax(0,1fr);gap:4px;max-width:460px;justify-self:end;width:100%}
+.heat i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.heat i[data-l="1"]{background:color-mix(in srgb,var(--accent) 35%,var(--surface))}
+.heat i[data-l="2"]{background:color-mix(in srgb,var(--accent) 65%,var(--surface))}
+.heat i[data-l="3"]{background:var(--accent)}
+.heat i[data-f]{background:transparent}
+.heat i.today{outline:2px solid var(--fg);outline-offset:1px}
+@media (max-width:760px){.streak{grid-template-columns:1fr}.heat{justify-self:stretch;max-width:none}}
 </style>
 </head>
 <body>
@@ -532,6 +548,32 @@ function stats(){
   projects.forEach(p=>{if(p.status==='selesai')fin++;else act++;tot+=p.done.length;dn+=p.done.filter(Boolean).length;pt+=p.posted.length;pn+=p.posted.filter(Boolean).length;});
   return {act,fin,dn,tot,pn,pt};
 }
+const addD=(t,n)=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n).getTime();};
+const dstart=ts=>{const d=new Date(ts);return new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime();};
+function streakInfo(){
+  const m=new Map();
+  projects.forEach(p=>{p.done.concat(p.posted).forEach(ts=>{if(ts){const k=dstart(ts);m.set(k,(m.get(k)||0)+1);}});});
+  const today=dstart(Date.now()), days=[...m.keys()].sort((a,b)=>a-b);
+  let cur=0,k=m.has(today)?today:addD(today,-1);
+  while(m.has(k)){cur++;k=addD(k,-1);}
+  let best=0,run=0;
+  days.forEach((d,i)=>{run=(i>0&&d===addD(days[i-1],1))?run+1:1;if(run>best)best=run;});
+  return {m,today,cur,best,total:days.length,doneToday:m.has(today)};
+}
+function streakHTML(){
+  const si=streakInfo();
+  const thisMon=addD(si.today,-((new Date(si.today).getDay()+6)%7)), start=addD(thisMon,-84);
+  let cells='';
+  for(let i=0;i<91;i++){
+    const t=addD(start,i);
+    if(t>si.today){cells+='<i data-f="1"></i>';continue;}
+    const n=si.m.get(t)||0, l=n>=3?3:n;
+    cells+='<i data-l="'+l+'"'+(t===si.today?' class="today"':'')+' title="'+fmtS(t)+': '+n+' aktivitas"></i>';
+  }
+  const msg=si.doneToday?'Hari ini sudah tercatat. Streakmu aman.':(si.cur?'Belum ada aktivitas hari ini. Satu deliverable atau satu posting menjaga streakmu.':'Mulai lagi hari ini dengan satu deliverable atau satu posting.');
+  return '<div class="streak"><div class="streak-n"><h3 class="sec-t">Streak aktivitas</h3><div class="streak-b"><b>'+si.cur+'</b><span>hari berturut-turut</span></div><p>'+msg+'</p><div class="streak-m"><span>Terbaik '+si.best+' hari</span><span>'+si.total+' hari aktif</span></div><p class="streak-h">Satu hari dihitung jika kamu menyelesaikan deliverable atau memposting konten.</p></div>'+
+   '<div class="heat" role="img" aria-label="Peta aktivitas 13 minggu terakhir">'+cells+'</div></div>';
+}
 function cardHTML(p){
   const dn=p.done.filter(Boolean).length, tot=p.done.length, pn=p.posted.filter(Boolean).length, due=dueInfo(p);
   return '<button type="button" class="pc" data-act="open" data-id="'+p.id+'"><div class="chips"><span class="chip solid">'+esc(p.catName||'')+'</span><span class="chip">'+esc(p.level)+'</span><span class="chip '+due.c+'">'+esc(due.t)+'</span></div>'+
@@ -548,6 +590,7 @@ function dashHTML(){
   const run=list.filter(p=>p.status!=='selesai'), fin=list.filter(p=>p.status==='selesai');
   const pct=s.tot?Math.round(s.dn/s.tot*100):0;
   let h='<div class="trk-top"><div><h2 class="big">Tracker</h2><div class="sync">'+storeNote()+' <span id="sync">'+esc(syncMsg)+'</span></div></div><button class="btn main" type="button" data-act="goGen">Putar brief baru</button></div>';
+  if(list.length)h+=streakHTML();
   h+='<div class="stats"><div class="stat"><b>'+s.act+'</b><span>Sedang dikerjakan</span></div><div class="stat"><b>'+s.fin+'</b><span>Selesai</span></div><div class="stat"><b>'+pct+'%</b><span>Deliverable selesai ('+s.dn+'/'+s.tot+')</span></div><div class="stat"><b>'+s.pn+'</b><span>Konten sudah diposting dari '+s.pt+'</span></div></div>';
   if(!list.length){
     const wait=(mode==='pending'||(mode==='db'&&!loaded));
