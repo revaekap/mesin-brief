@@ -196,7 +196,7 @@ p,li{text-wrap:pretty}
   <div id="viewGen" class="view">
   <header>
     <h1>Mesin Brief</h1>
-    <p>Latihan menuju Senior, Lead, lalu Creative Director. Pilih bidang dan target level, putar mesinnya, lalu unggah progresmu sebagai seri Day 1, Day 2, dan seterusnya di Instagram, TikTok, dan Threads.</p>
+    <p>Latihan menuju level Senior, lalu Lead. Pilih bidang dan target level, putar mesinnya, lalu unggah progresmu sebagai seri Day 1, Day 2, dan seterusnya di Instagram, TikTok, dan Threads.</p>
   </header>
 
   <section class="step" aria-labelledby="s1">
@@ -238,8 +238,7 @@ const ICON={
  brand:svg('<circle cx="18" cy="18" r="9"/><rect x="22" y="22" width="16" height="16" rx="3"/><path d="M8 40l8-8"/>'),
  mkt:svg('<path d="M8 20v8h8l16 9V11L16 20z"/><path d="M38 18c2 2 2 10 0 12M16 28l2 10h5l-2-10"/>'),
  copy:svg('<rect x="9" y="6" width="26" height="34" rx="4"/><path d="M15 15h14M15 22h14M15 29h8"/><path d="M33 40l9-9 3 3-9 9-4 1z"/>'),
- video:svg('<rect x="5" y="10" width="38" height="28" rx="5"/><path d="M20 18l10 6-10 6z"/>'),
- cd:svg('<circle cx="24" cy="24" r="17"/><path d="M31 17l-4 10-10 4 4-10z"/>')
+ video:svg('<rect x="5" y="10" width="38" height="28" rx="5"/><path d="M20 18l10 6-10 6z"/>')
 };
 
 /* Industri: [nama lengkap, nama pendek, kota, jenis usaha, andalan, identitas brand] */
@@ -314,12 +313,6 @@ const CATS=[
    {t:'Paket Iklan Digital',mis:'Rancang paket aset iklan digital {full} yang membuat orang berhenti menggulir dan {cta}.',need:'Paket memuat iklan statis dan carousel dalam beberapa ukuran, dengan satu pesan utama dan tiga variasi visual untuk diuji.',con:'dan semua ukuran harus tetap terbaca meski dilihat kecil di ponsel',del:['Pesan utama dan arah visual','3 variasi konsep iklan','Iklan statis ukuran 1:1 dan 4:5','Iklan story ukuran 9:16','Carousel 4 slide','Berkas sumber dan panduan penamaan file'],res:'Paket aset iklan multi ukuran dengan variasi uji, siap dipamerkan sebagai studi kasus aset pemasaran.',sk:['Desain iklan','Hierarki pesan','Variasi uji','Format multi ukuran','Tipografi'],tl:['Figma','Photoshop','Canva']},
    {t:'Poster dan Brosur Promosi',mis:'Buat poster dan brosur promosi {full} yang menarik perhatian dan mengajak orang {cta}.',need:'Paket terdiri dari satu poster A3, satu brosur lipat tiga, dan versi digital untuk dibagikan lewat WhatsApp.',con:'dan materi harus terbaca dari jarak dua sampai tiga meter',del:['Konsep kreatif dan moodboard','Desain poster A3','Desain brosur lipat tiga','Versi digital ringan untuk WhatsApp','Spesifikasi cetak dan file siap kirim','Mockup poster dan brosur'],res:'Poster dan brosur dengan spesifikasi cetak serta mockup, siap dipamerkan sebagai studi kasus materi promosi.',sk:['Desain cetak','Tata letak','Hierarki visual','Mode warna CMYK','Mockup'],tl:['Illustrator','InDesign','Canva']},
    {t:'Materi Promo Marketplace',mis:'Siapkan materi promo marketplace {full} agar toko online tampil meyakinkan dan lebih banyak orang {cta}.',need:'Materi mencakup banner toko, gambar utama produk, infografis keunggulan, dan template poster promo flash sale yang konsisten.',con:'dan gambar harus mengikuti batas ukuran dan aturan tampilan marketplace',del:['Audit tampilan toko saat ini','Banner toko dan banner kategori','Gambar utama untuk 3 produk unggulan','Infografis keunggulan produk','Template promo flash sale','Panduan pemakaian untuk admin toko'],res:'Paket materi marketplace yang konsisten, siap dipamerkan sebagai studi kasus aset penjualan.',sk:['Desain e-commerce','Infografis','Konsistensi brand','Template','Komunikasi visual'],tl:['Figma','Photoshop','Canva']}]},
- {id:'cd',code:'CDR',name:'Creative Director',desc:'Konsep, arahan & kepemimpinan',tags:['#creativedirector','#artdirection','#brandstrategy'],mock:'papan presentasi konsep, key visual, dan contoh penerapan lintas kanal',
-  probs:['kampanyenya berjalan tanpa ide besar sehingga tiap kanal terlihat berbeda','timnya banyak desainer tetapi arah kreatifnya belum satu suara'],
-  proj:[
-   {t:'Konsep Kampanye Terpadu',mis:'Rumuskan ide besar kampanye {full} dan arahkan penerapannya di semua kanal agar mengajak orang {cta}.',need:'Konsep memuat insight audiens, ide besar, tagline, key visual, dan rencana penerapan di media sosial, web, serta materi cetak.',con:'dan konsep harus bisa dijalankan oleh tim kecil dengan anggaran terbatas',del:['Insight audiens dan tantangan kreatif','3 opsi ide besar beserta alasan memilih satu','Tagline dan nada komunikasi','Key visual utama','Contoh penerapan di media sosial, web, dan cetak','Deck konsep 10 slide untuk presentasi ke klien'],res:'Deck konsep kampanye dengan key visual dan contoh penerapan lintas kanal, siap dipamerkan sebagai studi kasus kepemimpinan kreatif.',sk:['Konsep kreatif','Art direction','Storytelling','Presentasi ke klien','Berpikir strategis'],tl:['Figma','PowerPoint','Notion']},
-   {t:'Art Direction dan Brand Guideline',mis:'Tetapkan arah visual dan brand guideline {full} agar semua desainer dan vendor menghasilkan tampilan yang seragam.',need:'Guideline mencakup prinsip kreatif, logo, warna, tipografi, gaya foto dan ilustrasi, contoh benar dan salah, serta aturan penerapan di berbagai media.',con:'dan guideline harus bisa dipahami vendor yang belum pernah bertemu tim',del:['Prinsip kreatif dan kata kunci brand','Moodboard arah visual','Aturan logo, warna, dan tipografi','Gaya foto dan ilustrasi','Contoh benar dan salah dalam penerapan','Brand guideline 12 sampai 16 halaman'],res:'Brand guideline lengkap dengan contoh penerapan, siap diunggah sebagai studi kasus art direction.',sk:['Art direction','Sistem desain','Dokumentasi','Konsistensi brand','Komunikasi visual'],tl:['Figma','Illustrator','Notion']},
-   {t:'Review Karya dan Arahan Tim',mis:'Pimpin review desain untuk {full}: nilai tiga karya fiktif dari tim, beri arahan, dan pastikan hasil akhirnya selaras dengan strategi.',need:'Kamu menilai tiga desain buatan anggota tim fiktif berdasarkan brief, memberi umpan balik yang jelas, dan menyusun arahan revisi yang bisa langsung dikerjakan.',con:'dan umpan balik harus spesifik, bisa ditindaklanjuti, serta menghargai usaha tim',del:['Brief dan kriteria penilaian yang jelas','Tiga karya fiktif sebagai bahan review','Umpan balik tertulis untuk tiap karya','Arahan revisi yang diprioritaskan','Karya hasil revisi yang sudah diperbaiki','Rangkuman pelajaran untuk tim'],res:'Dokumen review beserta karya sebelum dan sesudah revisi, siap dijadikan konten tentang cara memimpin tim desain.',sk:['Memberi umpan balik','Penilaian desain','Komunikasi tim','Penetapan prioritas','Kepemimpinan'],tl:['Figma','Notion','Google Docs']}]}
 ];
 const IC={asset:'mkt'};CATS.forEach(c=>c.icon=ICON[IC[c.id]||c.id]);
 
@@ -333,10 +326,6 @@ const LX={
   focus:['Menerjemahkan brief menjadi arahan yang jelas untuk tim','Menetapkan prioritas dan pembagian kerja','Menjaga kualitas lewat review yang spesifik'],
   extra:['Brief arahan untuk dua desainer junior fiktif','Daftar periksa review kualitas hasil tim'],
   lines:['Hasil kerja harus bisa dilanjutkan tim tanpa aku mendampingi terus.','Umpan balik yang baik itu spesifik dan bisa langsung dikerjakan.','Memimpin berarti menentukan apa yang dikerjakan lebih dulu.']},
- 'Creative Director':{tag:'#creativedirector',role:'Kamu bertindak sebagai creative director yang mempresentasikan arah kreatif kepada pemilik brand dan memastikan ide besarnya berjalan di semua kanal.',
-  focus:['Merumuskan ide besar yang menyatukan semua kanal','Mempertahankan arah kreatif di depan klien','Mengaitkan keputusan kreatif dengan tujuan bisnis'],
-  extra:['Presentasi arah kreatif 5 menit untuk pemilik brand','Rencana penerapan dan ukuran keberhasilan lintas kanal'],
-  lines:['Ide besar harus berjalan konsisten di semua kanal.','Keputusan kreatif harus bisa dijelaskan lewat tujuan bisnis.','Arah kreatif yang kuat membuat tim bergerak ke tujuan yang sama.']}
 };
 const BONUS=['Pakai maksimal tiga warna.','Selesaikan tanpa stok foto atau aset berbayar.','Buat satu versi alternatif, misalnya mode gelap atau palet lain.','Rekam proses pengerjaan dalam time-lapse untuk konten Reels.','Buat satu aset teaser untuk diposting sebelum hasil akhir.','Tambahkan perbandingan sebelum dan sesudah.','Presentasikan hasilnya dalam satu carousel Instagram.'];
 const BEH=['Cover dan judul proyek','Ringkasan brief dan tantangan','Moodboard atau riset','Proses dan iterasi','Hasil akhir (gambar utama)','Detail dan variasi','Mockup penerapan','Penutup dan ajakan bekerja sama'];
@@ -517,7 +506,7 @@ async function initStore(){
 function cOf(p){
   const ct=CATS.find(x=>x.id===p.catId), ind=IND.find(x=>x.n===p.indN), proj=ct&&ct.proj.find(x=>x.t===p.projT);
   if(!ct||!ind||!proj)return null;
-  return {cat:ct,ind,proj,dl:p.dl,B:p.B,problem:p.problem,aud:p.aud,level:p.level,bonus:p.bonus,id:p.code,start:new Date(p.startMs),end:new Date(p.endMs)};
+  return {cat:ct,ind,proj,dl:p.dl,B:p.B,problem:p.problem,aud:p.aud,level:LX[p.level]?p.level:'Lead',bonus:p.bonus,id:p.code,start:new Date(p.startMs),end:new Date(p.endMs)};
 }
 function startBrief(){
   const c=cur, items=itemsOf(c), now=Date.now();
